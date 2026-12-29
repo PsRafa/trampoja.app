@@ -128,3 +128,4 @@ Disallow: /
 
 # END Cloudflare Managed Content
 
+Sitemap: https://trampoja.app.br/sitemap.xml
