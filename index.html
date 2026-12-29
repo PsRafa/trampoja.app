@@ -4,22 +4,22 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Trampo Já — Encontre quem resolve, perto de você</title>
-<meta name="description" content="O Trampo Já conecta você a profissionais verificados perto de você. Acompanhamento em tempo real e o pagamento fica retido até o serviço terminar. Uma plataforma da REO3 LTDA.">
-<meta name="theme-color" content="#111111">
+<meta name="description" content="Profissionais com identidade verificada, acompanhamento em tempo real e o seu dinheiro retido na plataforma até o serviço terminar. Uma plataforma da REO3 LTDA.">
+<meta name="theme-color" content="#0b0b0c">
 <link rel="icon" type="image/png" href="assets/logo-trampo-ja.png">
 <link rel="canonical" href="https://trampoja.app.br/">
 
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://trampoja.app.br/">
 <meta property="og:title" content="Trampo Já — Encontre quem resolve, perto de você">
-<meta property="og:description" content="Profissionais verificados, acompanhamento em tempo real e pagamento retido até o serviço terminar.">
+<meta property="og:description" content="Identidade verificada, acompanhamento em tempo real e pagamento retido até o serviço terminar.">
 <meta property="og:image" content="https://trampoja.app.br/assets/logo-trampo-ja.png">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 
 <script type="application/ld+json">
@@ -32,287 +32,299 @@
   "url": "https://trampoja.app.br/",
   "logo": "https://trampoja.app.br/assets/logo-trampo-ja.png",
   "email": "contato@trampoja.app.br",
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Itajaí",
-    "addressRegion": "SC",
-    "addressCountry": "BR"
-  }
+  "address": { "@type": "PostalAddress", "addressLocality": "Itajaí", "addressRegion": "SC", "addressCountry": "BR" }
 }
 </script>
 </head>
 
-<body>
+<body data-carregando="sim">
+
+<!-- Textura de grão por cima de tudo. É o que separa um fundo "chapado" de
+     um fundo com matéria — e custa um SVG inline, nenhuma imagem. -->
+<div class="grao" aria-hidden="true"></div>
+<div class="progresso" aria-hidden="true"><span></span></div>
+
+<!-- Abertura: a marca aparece antes do conteúdo, com as cortinas subindo. -->
+<div class="abertura" id="abertura" aria-hidden="true">
+  <div class="abertura__marca">
+    <img src="assets/logo-trampo-ja.png" alt="" width="52" height="52">
+    <span>Trampo Já</span>
+  </div>
+  <div class="abertura__barra"><i></i></div>
+</div>
+
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
 <!-- ───────────────────────── topo ───────────────────────── -->
 <header class="topo" id="topo">
   <a class="marca-topo" href="#inicio" aria-label="Trampo Já, início">
     <img src="assets/logo-trampo-ja.png" alt="" width="30" height="30">
-    Trampo Já
+    <span>Trampo Já</span>
   </a>
 
   <nav class="menu" aria-label="Seções do site">
     <a href="#como-funciona">Como funciona</a>
+    <a href="#dinheiro">O dinheiro</a>
     <a href="#categorias">Categorias</a>
     <a href="#seguranca">Segurança</a>
-    <a href="#profissionais">Profissionais</a>
     <a href="#duvidas">Dúvidas</a>
+    <span class="menu__bolha" aria-hidden="true"></span>
   </nav>
 
-  <a class="botao botao--marca" href="#lista">
-    Entrar na lista
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+  <a class="botao botao--marca topo__cta" href="#lista">
+    <span>Entrar na lista</span>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
   </a>
 
   <button class="abrir-menu" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="gaveta">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    <span></span><span></span>
   </button>
 </header>
 
 <div class="gaveta" id="gaveta" data-aberta="nao">
   <button class="fechar-menu" type="button" aria-label="Fechar menu">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
   </button>
-  <a href="#como-funciona">Como funciona</a>
-  <a href="#categorias">Categorias</a>
-  <a href="#seguranca">Segurança</a>
-  <a href="#profissionais">Profissionais</a>
-  <a href="#duvidas">Dúvidas</a>
-  <a class="botao botao--marca" href="#lista">Entrar na lista de espera</a>
+  <nav aria-label="Seções do site">
+    <a href="#como-funciona"><i>01</i> Como funciona</a>
+    <a href="#dinheiro"><i>02</i> O dinheiro</a>
+    <a href="#categorias"><i>03</i> Categorias</a>
+    <a href="#seguranca"><i>04</i> Segurança</a>
+    <a href="#cobertura"><i>05</i> Cobertura</a>
+    <a href="#duvidas"><i>06</i> Dúvidas</a>
+  </nav>
+  <a class="botao botao--marca" href="#lista"><span>Entrar na lista de espera</span></a>
 </div>
 
 <main id="conteudo">
 
 <!-- ───────────────────────── hero ───────────────────────── -->
 <section class="hero" id="inicio">
-  <div class="hero__texto">
-    <span class="etiqueta"><i class="ponto" aria-hidden="true"></i> Lançamento em dias</span>
-
-    <h1>Encontre quem <em>resolve</em>, perto de você.</h1>
-
-    <p class="hero__linha">
-      Profissional com identidade verificada, acompanhamento em tempo real e o
-      seu dinheiro retido na plataforma até o serviço terminar. Se der errado,
-      você não pagou ainda.
-    </p>
-
-    <div class="hero__acoes">
-      <a class="botao" href="#lista">
-        Entrar na lista de espera
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </a>
-      <a class="botao botao--fantasma" href="#profissionais">Sou profissional</a>
-    </div>
-
-    <ul class="hero__selos">
-      <li class="selo">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.4-3 8-7 9-4-1-7-4.6-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
-        Identidade verificada
-      </li>
-      <li class="selo">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18"/></svg>
-        Pagamento retido
-      </li>
-      <li class="selo">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.3 7-11a7 7 0 10-14 0c0 5.7 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
-        Preço justo por cidade
-      </li>
-    </ul>
+  <div class="malha" aria-hidden="true">
+    <span class="bolha bolha--1"></span>
+    <span class="bolha bolha--2"></span>
+    <span class="bolha bolha--3"></span>
   </div>
 
-  <!-- O produto é o app, então o painel mostra o app, desenhado em CSS.
-       Nada de foto de banco de imagem fingindo ser a tela. -->
-  <div class="hero__painel" aria-hidden="true">
-    <div class="aparelho">
-      <span class="aparelho__barra"></span>
-      <div class="aparelho__tela">
-        <div class="cartao-falso cartao-falso--marca">
-          <span class="cartao-falso__bolha">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg>
-          </span>
-          <span><strong>Chamada rápida</strong>Eletricista · 1,2 km</span>
-        </div>
+  <div class="hero__grade limite">
+    <div class="hero__texto">
+      <span class="etiqueta etiqueta--viva" data-entra="1"><i class="ponto"></i> Lançamento em dias</span>
 
-        <div class="cartao-falso">
-          <span class="cartao-falso__bolha">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.4-3 8-7 9-4-1-7-4.6-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
-          </span>
-          <span><strong>Identidade verificada</strong>Prova de vida aprovada</span>
-        </div>
+      <h1 class="titulao" data-letras>Encontre quem <em>resolve</em>, perto de você.</h1>
 
-        <div class="cartao-falso">
-          <span class="cartao-falso__bolha">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-          </span>
-          <span><strong>A caminho</strong>Chega em 12 minutos</span>
-        </div>
+      <p class="hero__linha" data-entra="2">
+        Identidade verificada, acompanhamento em tempo real e o seu dinheiro
+        retido na plataforma até o serviço terminar. Se der errado, você ainda
+        não pagou.
+      </p>
 
-        <div class="cartao-falso">
-          <span class="cartao-falso__bolha">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18"/></svg>
-          </span>
-          <span><strong>R$ 180,00 retidos</strong>Libera quando terminar</span>
-        </div>
+      <div class="hero__acoes" data-entra="3">
+        <a class="botao botao--grande" href="#lista">
+          <span>Entrar na lista de espera</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="botao botao--fantasma botao--grande" href="#profissionais"><span>Sou profissional</span></a>
+      </div>
 
-        <div class="aparelho__rodape">
-          <span>Início</span><span>Chamados</span><span>Conversas</span><span>Perfil</span>
+      <dl class="hero__placar" data-entra="4">
+        <div><dt>51</dt><dd>profissões</dd></div>
+        <div><dt>9</dt><dd>grupos</dd></div>
+        <div><dt>0%</dt><dd>de mensalidade</dd></div>
+      </dl>
+    </div>
+
+    <div class="hero__palco" data-entra="3" aria-hidden="true">
+      <span class="radar"><i></i><i></i><i></i></span>
+
+      <div class="aparelho" data-aparelho>
+        <span class="aparelho__ilha"></span>
+        <div class="aparelho__tela">
+          <!-- Capturas de verdade do app, as mesmas que vão pra ficha da
+               Play. Antes aqui havia uma interface que eu desenhei, e
+               desenho não é o produto. -->
+          <img class="captura" src="assets/telas/1-home-mapa.webp" alt="Tela inicial do app: mapa com o profissional a caminho e o acompanhamento do chamado" width="620" height="1378" data-ativa="sim" fetchpriority="high">
+          <img class="captura" src="assets/telas/4-chat.webp" alt="Conversa entre cliente e profissional dentro do app" width="620" height="1378" loading="lazy">
         </div>
+      </div>
+
+    </div>
+  </div>
+
+  <span class="rolar" aria-hidden="true"><i></i> Role</span>
+</section>
+
+<!-- ───────────────────────── esteira de confiança ───────────────────────── -->
+<div class="tira" aria-hidden="true">
+  <div class="tira__correndo">
+    <span>Identidade verificada</span><i>✦</i>
+    <span>Pagamento retido até o fim</span><i>✦</i>
+    <span>Acompanhamento em tempo real</span><i>✦</i>
+    <span>Preço justo por cidade</span><i>✦</i>
+    <span>Sem mensalidade pro profissional</span><i>✦</i>
+    <span>Contestação com análise humana</span><i>✦</i>
+  </div>
+</div>
+
+<!-- ───────────────────────── o problema ───────────────────────── -->
+<section class="secao secao--escura secao--problema">
+  <div class="limite">
+    <span class="etiqueta" data-revelar>O problema</span>
+    <p class="acende" data-acende>
+      Hoje, contratar alguém pra entrar na sua casa depende de um grupo de
+      bairro, um número salvo errado e <span class="palavra--marca">fé</span>.
+    </p>
+
+    <div class="contraste" data-revelar>
+      <div class="contraste__lado">
+        <h3>Do jeito de sempre</h3>
+        <ul class="lista-x">
+          <li>Você não sabe quem é a pessoa que vai entrar</li>
+          <li>Paga antes e torce</li>
+          <li>Combina no particular e some o rastro</li>
+          <li>Preço no chute, sem referência</li>
+          <li>Deu errado? Reclama com quem indicou</li>
+        </ul>
+      </div>
+      <div class="contraste__lado contraste__lado--bom">
+        <h3>No Trampo Já</h3>
+        <ul class="lista-v">
+          <li>Identidade conferida por prova de vida antes de atender</li>
+          <li>O dinheiro fica retido até o serviço terminar</li>
+          <li>Conversa, valores e histórico ficam registrados</li>
+          <li>Preço sugerido calculado pra sua cidade</li>
+          <li>Contestação pausa o repasse e vai pra análise humana</li>
+        </ul>
       </div>
     </div>
   </div>
-
-  <span class="rolar">Role <i aria-hidden="true"></i></span>
 </section>
 
-<!-- ───────────────────── o que sustenta ───────────────────── -->
-<section class="secao secao--cinza" id="pilares">
-  <div class="limite">
-    <div class="cabeca" data-revelar>
-      <span class="etiqueta">O que sustenta</span>
-      <p class="acende" data-acende>
-        Contratar um desconhecido pra entrar na sua casa exige mais do que
-        <span class="palavra--marca">uma lista de telefones</span>.
-      </p>
-    </div>
-
-    <div class="pilares">
-      <article class="pilar" data-revelar>
-        <span class="pilar__icone">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.4-3 8-7 9-4-1-7-4.6-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
-        </span>
-        <h3>Identidade verificada</h3>
-        <p>
-          Antes de atender, o profissional passa por prova de vida. A conferência
-          acontece <strong>dentro do próprio aparelho</strong> — o rosto não é
-          enviado nem guardado por nós.
-        </p>
-      </article>
-
-      <article class="pilar" data-revelar>
-        <span class="pilar__icone">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.3 7-11a7 7 0 10-14 0c0 5.7 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
-        </span>
-        <h3>Acompanhamento em tempo real</h3>
-        <p>
-          Você vê o profissional se deslocando até você, com o tempo estimado
-          sempre à vista — do aceite até a conclusão.
-        </p>
-      </article>
-
-      <article class="pilar" data-revelar>
-        <span class="pilar__icone">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18"/><path d="M7 15h4"/></svg>
-        </span>
-        <h3>Pagamento retido</h3>
-        <p>
-          O valor fica preso na plataforma e só vai para o profissional depois
-          que o serviço é concluído. Protege os dois lados: um sabe que recebe,
-          o outro que não paga por nada.
-        </p>
-      </article>
-
-      <article class="pilar" data-revelar>
-        <span class="pilar__icone">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>
-        </span>
-        <h3>Preço sugerido por cidade</h3>
-        <p>
-          Um eletricista em São Paulo não custa o mesmo que em Aracaju. O preço
-          sugerido considera o custo de vida real de cada município, não uma
-          média nacional.
-        </p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ───────────────────── como funciona ───────────────────── -->
-<section class="secao" id="como-funciona">
+<!-- ───────────────────── como funciona: palco fixo ─────────────────────
+     A peça central. O aparelho fica preso na tela enquanto os passos passam
+     ao lado e a tela dele muda junto. É isto que transforma uma lista de
+     cartões numa coisa construída. -->
+<section class="secao palco" id="como-funciona">
   <div class="limite">
     <div class="cabeca" data-revelar>
       <span class="etiqueta">Como funciona</span>
-      <h2>Simples de pedir.<br>Simples de atender.</h2>
-      <p>O mesmo app, dois lados: quem precisa de um serviço e quem sabe fazer.</p>
+      <h2>Do aperto ao serviço<br>resolvido, em quatro passos</h2>
+    </div>
+  </div>
+
+  <div class="palco__trilho limite" data-palco>
+    <div class="palco__fixo">
+      <div class="aparelho aparelho--palco">
+        <span class="aparelho__ilha"></span>
+        <div class="aparelho__tela">
+          <div class="telas telas--palco">
+            <img class="captura" src="assets/telas/1-home-mapa.webp" alt="Tela inicial com o mapa e o botão de chamar serviço" width="620" height="1378" data-etapa="0" data-ativa="sim" loading="lazy">
+            <img class="captura" src="assets/telas/4-chat.webp" alt="Conversa do atendimento, com o status do chamado no topo" width="620" height="1378" data-etapa="1" loading="lazy">
+            <img class="captura" src="assets/telas/3-conversas.webp" alt="Lista de conversas, cada uma com a sua situação" width="620" height="1378" data-etapa="2" loading="lazy">
+            <img class="captura" src="assets/telas/2-chamadas.webp" alt="Pedido concluído, com o valor do serviço" width="620" height="1378" data-etapa="3" loading="lazy">
+          </div>
+        </div>
+      </div>
     </div>
 
-    <div class="abas" role="tablist" aria-label="Escolha o lado">
-      <button class="aba" type="button" role="tab" aria-selected="true" aria-controls="passos-cliente" id="aba-cliente">Sou cliente</button>
-      <button class="aba" type="button" role="tab" aria-selected="false" aria-controls="passos-profissional" id="aba-profissional">Sou profissional</button>
-    </div>
-
-    <div class="passos" id="passos-cliente" role="tabpanel" aria-labelledby="aba-cliente">
-      <article class="passo" data-revelar>
-        <span class="passo__n">01</span>
-        <h3>Descreva o que precisa</h3>
-        <p>São 51 profissões em 9 grupos, do encanador ao personal trainer. Se o seu caso fugir do padrão, dá pra combinar o valor direto na conversa.</p>
-      </article>
-      <article class="passo" data-revelar>
-        <span class="passo__n">02</span>
-        <h3>Veja quem está perto</h3>
-        <p>O app considera a distância real até você e o raio que cada profissional atende — não só a cidade escrita no cadastro.</p>
-      </article>
-      <article class="passo" data-revelar>
-        <span class="passo__n">03</span>
-        <h3>Acompanhe e libere o pagamento</h3>
-        <p>Siga o deslocamento em tempo real. O valor só sai da retenção quando o serviço é concluído.</p>
-      </article>
-    </div>
-
-    <div class="passos" id="passos-profissional" role="tabpanel" aria-labelledby="aba-profissional" hidden>
-      <article class="passo">
-        <span class="passo__n">01</span>
-        <h3>Cadastre-se e faça a prova de vida</h3>
-        <p>A verificação é o que faz o cliente confiar em quem ele nunca viu. A checagem roda no seu aparelho e o seu rosto não vai pra lugar nenhum.</p>
-      </article>
-      <article class="passo">
-        <span class="passo__n">02</span>
-        <h3>Escolha o que você atende</h3>
-        <p>Marque as categorias do seu grupo e o raio que você aceita percorrer. O preço sugerido já vem ajustado pra sua região.</p>
-      </article>
-      <article class="passo">
-        <span class="passo__n">03</span>
-        <h3>Receba chamados e seja pago</h3>
-        <p>Atenda quem está perto. O dinheiro do cliente já está retido quando você começa, e cai no seu saldo assim que o serviço termina.</p>
-      </article>
-    </div>
+    <ol class="palco__passos">
+      <li class="etapa" data-etapa-texto="0">
+        <span class="etapa__n">01</span>
+        <h3>Descreva o problema e peça</h3>
+        <p>A tela inicial é o mapa de onde você está. Você descreve o que precisa, escolhe entre 51 profissões em 9 grupos e chama. O app já sugere um valor calculado a partir do custo de vida da sua cidade.</p>
+      </li>
+      <li class="etapa" data-etapa-texto="1">
+        <span class="etapa__n">02</span>
+        <h3>Combine na conversa</h3>
+        <p>Cliente e profissional conversam dentro do app, com a situação do chamado sempre à vista no topo. O que foi combinado fica registrado — é o que protege os dois se algo for contestado depois.</p>
+      </li>
+      <li class="etapa" data-etapa-texto="2">
+        <span class="etapa__n">03</span>
+        <h3>Acompanhe do começo ao fim</h3>
+        <p>Cada atendimento tem a sua conversa, com o status ao lado: aceito, a caminho, concluído. Na tela inicial você ainda vê o profissional se deslocando até você, em tempo real.</p>
+      </li>
+      <li class="etapa" data-etapa-texto="3">
+        <span class="etapa__n">04</span>
+        <h3>Confirme e o dinheiro anda</h3>
+        <p>Enquanto o serviço não termina, o valor fica retido. Concluído, o pedido vira histórico com valor e data, e o pagamento sai da retenção para o saldo do profissional.</p>
+      </li>
+    </ol>
   </div>
 </section>
 
-<!-- ───────────────────── dinheiro, sem letra miúda ───────────────────── -->
+<!-- ───────────────────── o dinheiro, com calculadora ───────────────────── -->
 <section class="secao secao--escura" id="dinheiro">
   <div class="limite">
     <div class="cabeca" data-revelar>
       <span class="etiqueta">O dinheiro</span>
-      <p class="acende" data-acende>
-        A conta inteira aparece <span class="palavra--marca">antes</span> de você
-        confirmar. Sem surpresa no fim.
-      </p>
+      <h2>A conta inteira,<br>antes de você confirmar</h2>
+      <p>Mexa no valor e veja exatamente quem fica com o quê. São os mesmos números que o app usa.</p>
     </div>
 
-    <div class="pilares">
-      <article class="passo" data-revelar>
-        <span class="passo__n">RETENÇÃO</span>
+    <div class="calc" data-revelar>
+      <div class="calc__controle">
+        <label for="valor">Valor do serviço</label>
+        <output class="calc__valor" id="saida-valor" for="valor">R$ 180,00</output>
+        <input type="range" id="valor" min="30" max="1500" step="10" value="180">
+        <div class="calc__faixa"><span>R$ 30</span><span>R$ 1.500</span></div>
+
+        <div class="calc__metodo" role="group" aria-label="Forma de pagamento">
+          <button type="button" class="calc__aba" data-metodo="pix" aria-pressed="true">Pix</button>
+          <button type="button" class="calc__aba" data-metodo="cartao" aria-pressed="false">Cartão</button>
+        </div>
+      </div>
+
+      <div class="calc__resultado">
+        <div class="calc__linha calc__linha--forte">
+          <span>Você paga</span>
+          <b id="saida-cliente">R$ 181,00</b>
+        </div>
+        <div class="calc__detalhe">
+          <span>Serviço</span><b id="saida-servico">R$ 180,00</b>
+        </div>
+        <div class="calc__detalhe">
+          <span>Taxa fixa da plataforma</span><b>R$ 1,00</b>
+        </div>
+        <div class="calc__detalhe" id="linha-cartao" hidden>
+          <span>Acréscimo do cartão (2,5%)</span><b id="saida-acrescimo">R$ 0,00</b>
+        </div>
+
+        <hr>
+
+        <div class="calc__linha calc__linha--forte calc__linha--verde">
+          <span>O profissional recebe</span>
+          <b id="saida-pro">R$ 144,00</b>
+        </div>
+        <div class="calc__detalhe">
+          <span>Comissão da plataforma (20%)</span><b id="saida-comissao">R$ 36,00</b>
+        </div>
+
+        <div class="calc__barra" aria-hidden="true">
+          <span class="calc__barra-pro" id="barra-pro"></span>
+          <span class="calc__barra-plat"></span>
+        </div>
+        <p class="calc__nota">
+          O valor fica retido na plataforma até a conclusão. No Pix não há
+          acréscimo. O profissional saca a partir de R$ 25 de saldo.
+        </p>
+      </div>
+    </div>
+
+    <div class="cartoes-dinheiro">
+      <article class="cartaod" data-revelar>
+        <span class="cartaod__sel">Retenção</span>
         <h3>O valor fica preso até o fim</h3>
-        <p>O pagamento sai da sua conta, mas não vai para o profissional: fica retido, vinculado ao chamado, até o serviço ser concluído.</p>
+        <p>O pagamento sai da sua conta, mas não vai para o profissional: fica retido, vinculado ao chamado, operado pela instituição de pagamento.</p>
       </article>
-      <article class="passo" data-revelar>
-        <span class="passo__n">CARTÃO</span>
-        <h3>Acréscimo de 2,5%, dito na tela</h3>
-        <p>Pagar no cartão tem acréscimo de 2,5%, que é a tarifa da instituição de pagamento. Ele aparece somado antes de você confirmar — no Pix não existe.</p>
-      </article>
-      <article class="passo" data-revelar>
-        <span class="passo__n">CANCELAMENTO</span>
+      <article class="cartaod" data-revelar>
+        <span class="cartaod__sel">Cancelamento</span>
         <h3>Devolução integral enquanto ninguém saiu de casa</h3>
-        <p>Desistiu antes de o profissional se deslocar? Volta tudo. Se ele já estava a caminho, fica 10%; se já esperou no local, 15% — e essa parte é dele, pelo transtorno.</p>
+        <p>Desistiu antes de o profissional se deslocar? Volta tudo. Se ele já estava a caminho, ficam 10%; se já esperou no local, 15% — e essa parte é dele, pelo transtorno.</p>
       </article>
-    </div>
-
-    <div class="numeros">
-      <div class="numero" data-revelar><b data-contar="51">0</b><span>profissões disponíveis no app</span></div>
-      <div class="numero" data-revelar><b data-contar="9">0</b><span>grupos de atuação</span></div>
-      <div class="numero" data-revelar><b data-contar="100" data-sufixo="%">0</b><span>devolvido se ninguém se deslocou</span></div>
-      <div class="numero" data-revelar><b data-contar="0" data-texto="R$ 0">R$ 0</b><span>de mensalidade pro profissional</span></div>
+      <article class="cartaod" data-revelar>
+        <span class="cartaod__sel">Contestação</span>
+        <h3>Problema pausa o repasse</h3>
+        <p>Abrir contestação trava o dinheiro onde está até alguém olhar o caso. Não é um robô decidindo sozinho sobre o seu pagamento.</p>
+      </article>
     </div>
   </div>
 </section>
@@ -323,81 +335,106 @@
     <div class="cabeca" data-revelar>
       <span class="etiqueta">O que você encontra</span>
       <h2>51 profissões,<br>9 grupos de atuação</h2>
-      <p>De um reparo urgente em casa a um evento inteiro organizado. E se o que você precisa não estiver na lista, dá pra combinar na conversa.</p>
+      <p>De um reparo urgente em casa a um evento inteiro organizado. Se o que você precisa não estiver na lista, dá pra combinar na conversa.</p>
     </div>
   </div>
 
-  <div class="esteira-caixa" aria-hidden="true">
-    <div class="esteira" data-esteira>
-      <span class="ficha">Eletricista</span><span class="ficha">Encanador</span><span class="ficha">Diarista</span>
-      <span class="ficha">Pedreiro</span><span class="ficha">Pintor</span><span class="ficha">Chaveiro</span>
-      <span class="ficha">Montador de móveis</span><span class="ficha">Ar-condicionado</span><span class="ficha">Jardinagem</span>
-      <span class="ficha">Cabeleireiro</span><span class="ficha">Manicure</span><span class="ficha">Personal trainer</span>
-      <span class="ficha">Massoterapeuta</span><span class="ficha">Banho e tosa</span><span class="ficha">Veterinário</span>
-      <span class="ficha">Técnico de informática</span><span class="ficha">Social media</span><span class="ficha">Fotógrafo</span>
-      <span class="ficha">Churrasqueiro</span><span class="ficha">Confeiteiro</span><span class="ficha">Professor particular</span>
-      <span class="ficha">Frete e carreto</span><span class="ficha">Guincho</span><span class="ficha">Socorro mecânico</span>
+  <div class="esteiras" aria-hidden="true">
+    <div class="esteira-caixa">
+      <div class="esteira" data-esteira>
+        <span class="ficha">Eletricista</span><span class="ficha">Encanador</span><span class="ficha">Diarista</span>
+        <span class="ficha">Pedreiro / Reforma</span><span class="ficha">Pintor</span><span class="ficha">Chaveiro</span>
+        <span class="ficha">Montador de móveis</span><span class="ficha">Ar-condicionado</span><span class="ficha">Jardinagem</span>
+        <span class="ficha">Gesso / Drywall</span><span class="ficha">Azulejista</span><span class="ficha">Limpeza pós-obra</span>
+      </div>
+    </div>
+    <div class="esteira-caixa esteira-caixa--volta">
+      <div class="esteira" data-esteira>
+        <span class="ficha">Cabeleireiro</span><span class="ficha">Manicure</span><span class="ficha">Personal trainer</span>
+        <span class="ficha">Massoterapeuta</span><span class="ficha">Banho e tosa</span><span class="ficha">Veterinário</span>
+        <span class="ficha">Técnico de informática</span><span class="ficha">Social media</span><span class="ficha">Fotógrafo</span>
+        <span class="ficha">Churrasqueiro</span><span class="ficha">Confeiteiro</span><span class="ficha">Professor particular</span>
+        <span class="ficha">Frete / Carreto</span><span class="ficha">Guincho</span><span class="ficha">Socorro mecânico</span>
+      </div>
     </div>
   </div>
 
   <div class="limite">
     <div class="grupos">
-      <article class="grupo" data-revelar><b>Manutenção e reparos</b><span>14 profissões — elétrica, hidráulica, montagem, pintura, reforma e limpeza</span></article>
-      <article class="grupo" data-revelar><b>Beleza e bem-estar</b><span>10 profissões — cabelo, estética, massoterapia, treino e cuidados</span></article>
-      <article class="grupo" data-revelar><b>Digital</b><span>9 profissões — suporte técnico, design, vídeo e tráfego pago</span></article>
-      <article class="grupo" data-revelar><b>Eventos e gastronomia</b><span>6 profissões — buffet, fotografia, decoração e cozinha</span></article>
-      <article class="grupo" data-revelar><b>Educação e consultoria</b><span>5 profissões — aulas, mentoria e consultorias</span></article>
-      <article class="grupo" data-revelar><b>Automotivo</b><span>3 profissões — estética, socorro mecânico e guincho</span></article>
-      <article class="grupo" data-revelar><b>Frete e fretagem</b><span>2 profissões — frete, carreto e motoboy</span></article>
-      <article class="grupo" data-revelar><b>Pets</b><span>2 profissões — banho e tosa com coleta, e veterinário</span></article>
-      <article class="grupo" data-revelar><b>Não achou?</b><span>Combine o valor na conversa, sem preço engessado</span></article>
+      <article class="grupo" data-revelar><b class="grupo__n">14</b><span class="grupo__nome">Manutenção e reparos</span><span class="grupo__desc">Elétrica, hidráulica, montagem, pintura, reforma e limpeza</span></article>
+      <article class="grupo" data-revelar><b class="grupo__n">10</b><span class="grupo__nome">Beleza e bem-estar</span><span class="grupo__desc">Cabelo, estética, massoterapia, treino e cuidados</span></article>
+      <article class="grupo" data-revelar><b class="grupo__n">9</b><span class="grupo__nome">Digital</span><span class="grupo__desc">Suporte técnico, design, vídeo e tráfego pago</span></article>
+      <article class="grupo" data-revelar><b class="grupo__n">6</b><span class="grupo__nome">Eventos e gastronomia</span><span class="grupo__desc">Buffet, fotografia, decoração e cozinha</span></article>
+      <article class="grupo" data-revelar><b class="grupo__n">5</b><span class="grupo__nome">Educação e consultoria</span><span class="grupo__desc">Aulas, mentoria e consultorias</span></article>
+      <article class="grupo" data-revelar><b class="grupo__n">3</b><span class="grupo__nome">Automotivo</span><span class="grupo__desc">Estética, socorro mecânico e guincho</span></article>
+      <article class="grupo" data-revelar><b class="grupo__n">2</b><span class="grupo__nome">Frete e fretagem</span><span class="grupo__desc">Frete, carreto e motoboy</span></article>
+      <article class="grupo" data-revelar><b class="grupo__n">2</b><span class="grupo__nome">Pets</span><span class="grupo__desc">Banho e tosa com coleta, e veterinário</span></article>
     </div>
   </div>
 </section>
 
 <!-- ───────────────────── segurança ───────────────────── -->
 <section class="secao" id="seguranca">
-  <div class="limite">
-    <div class="cabeca" data-revelar>
+  <div class="limite seguranca">
+    <div class="seguranca__fixo">
       <span class="etiqueta">Segurança</span>
-      <p class="acende" data-acende>
-        Confiança não é slogan. É <span class="palavra--marca">processo</span>,
-        e dá pra conferir cada etapa.
-      </p>
+      <h2>Confiança não é slogan.<br>É processo.</h2>
+      <p>Cada camada existe porque alguma coisa pode dar errado nela. Estão todas descritas nos Termos e na Política — não só nesta página.</p>
+      <a class="botao botao--fantasma" href="/termos"><span>Ler os Termos de Uso</span></a>
     </div>
 
-    <div class="pilares">
-      <article class="pilar" data-revelar>
-        <span class="pilar__icone">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="3.4"/><path d="M5.5 20a6.8 6.8 0 0113 0"/></svg>
-        </span>
-        <h3>Prova de vida no aparelho</h3>
-        <p>A verificação de identidade roda localmente, no celular do profissional. A imagem do rosto não sobe para os nossos servidores.</p>
+    <div class="seguranca__lista">
+      <article class="camada" data-revelar>
+        <span class="camada__n">01</span>
+        <h3>Prova de vida no próprio aparelho</h3>
+        <p>A verificação de identidade do profissional roda localmente, no celular dele, com consentimento explícito. <strong>A imagem do rosto não sobe para os nossos servidores</strong> — é a diferença entre dizer que respeita privacidade e ter construído assim.</p>
       </article>
-
-      <article class="pilar" data-revelar>
-        <span class="pilar__icone">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.4 9.2-8 10-4.6-.8-8-5-8-10V6z"/></svg>
-        </span>
-        <h3>Botão de segurança durante o serviço</h3>
-        <p>Enquanto o atendimento está em andamento, cliente e profissional têm um botão de ajuda sempre à mão.</p>
+      <article class="camada" data-revelar>
+        <span class="camada__n">02</span>
+        <h3>Botão de segurança durante o atendimento</h3>
+        <p>Enquanto o serviço está em andamento, cliente e profissional têm um botão de ajuda sempre visível. Não está escondido em menu.</p>
       </article>
-
-      <article class="pilar" data-revelar>
-        <span class="pilar__icone">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 12l2 2 4-4"/></svg>
-        </span>
+      <article class="camada" data-revelar>
+        <span class="camada__n">03</span>
+        <h3>Conversa dentro do app</h3>
+        <p>Combinar por fora tira a proteção dos dois lados. Por isso a conversa, os valores e o histórico ficam registrados no chamado.</p>
+      </article>
+      <article class="camada" data-revelar>
+        <span class="camada__n">04</span>
         <h3>Seus dados, sob a LGPD</h3>
-        <p>Você vê, corrige, baixa e apaga os seus dados dentro do app ou pelo site. A Política de Privacidade diz exatamente o que cada arquivo contém.</p>
+        <p>Você vê, corrige, baixa e apaga os seus dados pelo app ou pelo site. A Política de Privacidade diz exatamente o que vem em cada arquivo — inclusive o que <em>não</em> vem.</p>
       </article>
-
-      <article class="pilar" data-revelar>
-        <span class="pilar__icone">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 8l7-5 7 5"/><path d="M5 16l7 5 7-5"/></svg>
-        </span>
+      <article class="camada" data-revelar>
+        <span class="camada__n">05</span>
         <h3>Contestação com análise humana</h3>
-        <p>Deu problema no serviço? A contestação pausa o repasse até alguém olhar o caso — não é um robô decidindo sozinho sobre o seu dinheiro.</p>
+        <p>Deu problema? A contestação pausa o repasse até alguém olhar. O dinheiro não anda enquanto o caso está aberto.</p>
       </article>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────────── cobertura ───────────────────── -->
+<section class="secao secao--escura" id="cobertura">
+  <div class="limite">
+    <div class="cabeca" data-revelar>
+      <span class="etiqueta">Cobertura</span>
+      <h2>Feito pro Brasil,<br>cidade por cidade</h2>
+      <p>Um eletricista em São Paulo não custa o mesmo que em Aracaju. O preço sugerido considera o custo de vida real de cada município, e a busca considera a distância real — não a cidade escrita no cadastro.</p>
+    </div>
+
+    <div class="mapa-grade" data-revelar aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <div class="cobertura__notas">
+      <article data-revelar><b>Dado público, não chute</b><p>O preço sugerido parte do custo de vida por capital e do porte populacional de cada município.</p></article>
+      <article data-revelar><b>Distância real</b><p>A busca cruza onde você está com o raio que cada profissional aceita percorrer.</p></article>
+      <article data-revelar><b>Nasceu pra escalar</b><p>Não é app de bairro: a arquitetura já foi feita pra cobrir o país inteiro desde o primeiro dia.</p></article>
     </div>
   </div>
 </section>
@@ -413,32 +450,26 @@
     <div class="lados">
       <article class="lado lado--cliente" data-revelar>
         <h3>Para clientes</h3>
-        <ul>
-          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg> Resolva sem depender de indicação de conhecido</li>
-          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg> Profissionais com identidade verificada, perto de onde você está</li>
-          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg> Acompanhamento em tempo real, do pedido à conclusão</li>
-          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg> O pagamento só é liberado depois que o serviço termina</li>
-          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg> Preço sugerido ajustado ao custo de vida da sua cidade</li>
+        <ul class="lista-v">
+          <li>Resolva sem depender de indicação de conhecido</li>
+          <li>Profissionais verificados, perto de onde você está</li>
+          <li>Acompanhamento em tempo real, do pedido à conclusão</li>
+          <li>O pagamento só é liberado depois que o serviço termina</li>
+          <li>Preço sugerido ajustado ao custo de vida da sua cidade</li>
         </ul>
-        <a class="botao" href="#lista">
-          Entrar na lista de espera
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
+        <a class="botao" href="#lista"><span>Entrar na lista de espera</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </article>
 
       <article class="lado lado--prestador" data-revelar>
         <h3>Para profissionais</h3>
-        <ul>
-          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg> Chamados de quem está dentro do seu raio, sem depender do boca a boca</li>
-          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg> Sem mensalidade: a plataforma só ganha quando você ganha</li>
-          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg> O dinheiro do cliente já está retido antes de você começar</li>
-          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg> Combine o valor na conversa quando o serviço fugir do padrão</li>
-          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg> Se o cliente desistir com você a caminho, parte do valor é sua</li>
+        <ul class="lista-v">
+          <li>Chamados de quem está no seu raio, sem depender do boca a boca</li>
+          <li>Sem mensalidade: a plataforma só ganha quando você ganha</li>
+          <li>O dinheiro do cliente já está retido antes de você começar</li>
+          <li>Combine o valor na conversa quando o serviço fugir do padrão</li>
+          <li>Se o cliente desistir com você a caminho, parte do valor é sua</li>
         </ul>
-        <a class="botao botao--marca" href="#lista">
-          Quero atender no app
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
+        <a class="botao botao--marca" href="#lista"><span>Quero atender no app</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </article>
     </div>
   </div>
@@ -449,85 +480,78 @@
   <div class="limite">
     <div class="cabeca" data-revelar>
       <span class="etiqueta">Dúvidas frequentes</span>
-      <h2>O que perguntam antes de baixar</h2>
+      <h2>O que perguntam<br>antes de baixar</h2>
     </div>
 
     <div class="duvidas">
       <details class="duvida" data-revelar>
         <summary>O app já está disponível pra baixar?</summary>
-        <p class="duvida__corpo">Ainda não. Estamos na reta final antes do lançamento. Entre na lista de espera e avisamos no dia em que o Trampo Já abrir pra download.</p>
+        <div class="duvida__corpo"><p>Ainda não. Estamos na reta final antes do lançamento. Entre na lista de espera e avisamos no dia em que o Trampo Já abrir pra download.</p></div>
       </details>
-
       <details class="duvida" data-revelar>
         <summary>Como funciona a verificação dos profissionais?</summary>
-        <p class="duvida__corpo">Todo profissional passa por prova de vida antes de poder atender. A conferência acontece dentro do próprio aparelho dele, com consentimento explícito — a imagem do rosto não é enviada nem armazenada por nós.</p>
+        <div class="duvida__corpo"><p>Todo profissional passa por prova de vida antes de poder atender. A conferência acontece dentro do próprio aparelho dele, com consentimento explícito — a imagem do rosto não é enviada nem armazenada por nós.</p></div>
       </details>
-
       <details class="duvida" data-revelar>
         <summary>Onde fica o meu dinheiro durante o serviço?</summary>
-        <p class="duvida__corpo">Retido na plataforma, vinculado ao seu chamado, operado pela instituição de pagamento. Ele só vai para o profissional depois que o serviço é concluído. A REO3 não é instituição de pagamento: ela intermedeia.</p>
+        <div class="duvida__corpo"><p>Retido na plataforma, vinculado ao seu chamado e operado pela instituição de pagamento. Ele só vai para o profissional depois que o serviço é concluído. A REO3 não é instituição de pagamento: ela intermedeia.</p></div>
       </details>
-
       <details class="duvida" data-revelar>
         <summary>Quanto custa, e tem taxa escondida?</summary>
-        <p class="duvida__corpo">Para o cliente, o preço combinado. Pagando no cartão há acréscimo de 2,5%, que é a tarifa da instituição de pagamento e aparece somado na tela antes de você confirmar; no Pix não existe. Para o profissional não há mensalidade — a plataforma fica com uma comissão sobre cada serviço concluído. Tudo está escrito nos Termos de Uso.</p>
+        <div class="duvida__corpo"><p>Para o cliente: o valor do serviço mais uma taxa fixa de R$ 1,00. Pagando no cartão há acréscimo de 2,5%, que é a tarifa da instituição de pagamento e aparece somado na tela antes de você confirmar; no Pix não existe. Para o profissional não há mensalidade — a plataforma fica com 20% de comissão sobre cada serviço concluído. A calculadora aqui em cima mostra a conta inteira, e está tudo nos Termos de Uso.</p></div>
       </details>
-
       <details class="duvida" data-revelar>
         <summary>E se eu precisar cancelar?</summary>
-        <p class="duvida__corpo">Enquanto o profissional não tiver se deslocado nem esperado no local, a devolução é integral. Se ele já estava a caminho, fica retido 10% do valor; se já esperou no local, 15% — e essa parte vai para ele, como compensação pelo transtorno.</p>
+        <div class="duvida__corpo"><p>Enquanto o profissional não tiver se deslocado nem esperado no local, a devolução é integral. Se ele já estava a caminho, ficam retidos 10% do valor; se já esperou no local, 15% — e essa parte vai para ele, como compensação pelo transtorno.</p></div>
       </details>
-
       <details class="duvida" data-revelar>
         <summary>O preço muda conforme a minha cidade?</summary>
-        <p class="duvida__corpo">O preço sugerido, sim. Ele é calculado a partir do custo de vida real da região, para ser justo com quem contrata e com quem atende. O valor final sempre fica entre as duas partes.</p>
+        <div class="duvida__corpo"><p>O preço sugerido, sim. Ele é calculado a partir do custo de vida real da região, para ser justo com quem contrata e com quem atende. O valor final sempre fica entre as duas partes.</p></div>
       </details>
-
       <details class="duvida" data-revelar>
         <summary>Quero atender no app. Como me cadastro?</summary>
-        <p class="duvida__corpo">Entre na lista de espera marcando que você é profissional. Assim que o cadastro abrir na sua região, você é um dos primeiros a saber.</p>
+        <div class="duvida__corpo"><p>Entre na lista de espera marcando que você é profissional. Assim que o cadastro abrir na sua região, você é um dos primeiros a saber.</p></div>
       </details>
     </div>
   </div>
 </section>
 
 <!-- ───────────────────── lista de espera ───────────────────── -->
-<section class="secao secao--escura" id="lista">
+<section class="secao secao--escura secao--chamada" id="lista">
+  <div class="malha malha--baixo" aria-hidden="true">
+    <span class="bolha bolha--1"></span>
+    <span class="bolha bolha--3"></span>
+  </div>
+
   <div class="limite">
     <div class="chamada" data-revelar>
-      <span class="etiqueta"><i class="ponto" aria-hidden="true"></i> Lançamento em dias</span>
-      <h2>Seja um dos primeiros a usar</h2>
+      <span class="etiqueta etiqueta--viva"><i class="ponto"></i> Lançamento em dias</span>
+      <h2>Seja um dos primeiros<br>a usar o Trampo Já</h2>
       <p>Deixe seu e-mail e avisamos no dia em que o app abrir. Sem spam, só a hora certa de baixar.</p>
 
-      <!-- Formulário do Netlify. O campo-isca (bot-field) e o data-netlify
-           precisam continuar no HTML publicado: é assim que o Netlify
-           reconhece e filtra o formulário. -->
+      <!-- Netlify Forms: data-netlify e o campo-isca precisam continuar no
+           HTML publicado, e todo campo precisa estar DENTRO do form. -->
       <form class="formulario" name="lista-de-espera" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="formulario">
         <input type="hidden" name="form-name" value="lista-de-espera">
-        <p class="escondido">
-          <label>Não preencha: <input name="bot-field"></label>
-        </p>
+        <p class="escondido"><label>Não preencha: <input name="bot-field"></label></p>
 
         <div class="formulario__linha">
           <label class="escondido" for="email">Seu e-mail</label>
           <input type="email" id="email" name="email" placeholder="seu@email.com.br" required autocomplete="email">
-          <button class="botao botao--marca" type="submit">
-            Quero ser avisado
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          <button class="botao botao--marca botao--grande" type="submit">
+            <span>Quero ser avisado</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </button>
         </div>
 
-        <!-- Dentro do <form> de propósito: o Netlify descobre os campos
-             varrendo o HTML publicado, e campo ligado por atributo form=""
-             de fora fica de fora do formulário que ele registra. -->
         <label class="marcador">
           <input type="checkbox" name="profissional" value="sim">
-          Sou profissional e quero atender no app
+          <span>Sou profissional e quero atender no app</span>
         </label>
       </form>
 
       <div class="sucesso-form" id="sucesso" role="status">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>
         Prontinho! Você está na lista — avisamos assim que o app abrir.
       </div>
 
@@ -542,25 +566,22 @@
 <footer class="rodape">
   <div class="limite">
     <div class="rodape__grade">
-      <div>
+      <div class="rodape__sobre">
         <span class="rodape__marca">
-          <img src="assets/logo-trampo-ja.png" alt="" width="34" height="34">
+          <img src="assets/logo-trampo-ja.png" alt="" width="36" height="36">
           Trampo Já
         </span>
-        <p class="rodape__sobre">
-          Conectando quem precisa de um serviço a quem sabe fazer, com
-          identidade verificada, acompanhamento em tempo real e pagamento
-          retido até a conclusão.
-        </p>
+        <p>Conectando quem precisa de um serviço a quem sabe fazer, com identidade verificada, acompanhamento em tempo real e pagamento retido até a conclusão.</p>
+        <a class="rodape__email" href="mailto:contato@trampoja.app.br">contato@trampoja.app.br</a>
       </div>
 
       <div>
         <h4>Produto</h4>
         <ul>
           <li><a href="#como-funciona">Como funciona</a></li>
+          <li><a href="#dinheiro">O dinheiro</a></li>
           <li><a href="#categorias">Categorias</a></li>
-          <li><a href="#seguranca">Segurança</a></li>
-          <li><a href="#duvidas">Dúvidas frequentes</a></li>
+          <li><a href="#cobertura">Cobertura</a></li>
         </ul>
       </div>
 
@@ -569,6 +590,7 @@
         <ul>
           <li><a href="#profissionais">Por que atender aqui</a></li>
           <li><a href="#dinheiro">Como você recebe</a></li>
+          <li><a href="#seguranca">Segurança</a></li>
           <li><a href="#lista">Quero me cadastrar</a></li>
         </ul>
       </div>
@@ -578,7 +600,7 @@
         <ul>
           <li><a href="/termos">Termos de Uso</a></li>
           <li><a href="/privacidade">Política de Privacidade</a></li>
-          <li><a href="mailto:contato@trampoja.app.br">contato@trampoja.app.br</a></li>
+          <li><a href="#duvidas">Dúvidas frequentes</a></li>
         </ul>
       </div>
     </div>
