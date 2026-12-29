@@ -1,430 +1,475 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Trampo Já</title>
-  <meta name="description" content="Conecte clientes a profissionais verificados com rapidez, segurança e pagamento protegido." />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trampo Já — Encontre quem resolve, perto de você</title>
+<meta name="description" content="O Trampo Já conecta você a prestadores de serviço verificados por biometria, com acompanhamento em tempo real e pagamento liberado só quando o serviço termina. Em breve no Brasil todo.">
+<link rel="icon" type="image/png" href="assets/logo-trampo-ja.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <header class="site-header" id="siteHeader">
-    <div class="container header-inner">
-      <a href="#top" class="brand" aria-label="Trampo Já">
-        <img src="images/logo-trampo-ja.png" class="brand-logo" alt="Logo Trampo Já">
-        <span class="brand-name">Trampo Já</span>
-      </a>
 
-      <nav class="desktop-nav" aria-label="Principal">
-        <a href="#beneficios">Benefícios</a>
-        <a href="#clientes">Clientes</a>
-        <a href="#profissionais">Profissionais</a>
-        <a href="#seguranca">Segurança</a>
-        <a href="#faq">FAQ</a>
-      </nav>
+<!-- Sprite de ícones — sistema próprio, geométrico, sem emoji -->
+<svg style="display:none" aria-hidden="true">
+  <symbol id="icon-shield-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3.4l6.6 2.6v5.4c0 4.3-2.8 7.7-6.6 8.7-3.8-1-6.6-4.4-6.6-8.7V6l6.6-2.6z"/>
+    <polyline points="9 12.2 11.1 14.3 15.2 9.9"/>
+  </symbol>
+  <symbol id="icon-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 21s6.5-6.9 6.5-11.5a6.5 6.5 0 1 0-13 0C5.5 14.1 12 21 12 21z"/>
+    <circle cx="12" cy="9.4" r="2.1"/>
+  </symbol>
+  <symbol id="icon-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="5.5" y="11" width="13" height="8.5" rx="2"/>
+    <path d="M8.3 11V8a3.7 3.7 0 0 1 7.4 0v3"/>
+    <circle cx="12" cy="15.1" r="1" fill="currentColor" stroke="none"/>
+  </symbol>
+  <symbol id="icon-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+    <rect x="7.5" y="7.5" width="9" height="9" rx="2" transform="rotate(45 12 12)"/>
+    <circle cx="14.6" cy="9.4" r="1.1" fill="currentColor" stroke="none"/>
+  </symbol>
+  <symbol id="icon-star" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+    <polygon points="12 3 14.6 9 21 9.6 16.2 13.9 17.6 20.2 12 16.9 6.4 20.2 7.8 13.9 3 9.6 9.4 9"/>
+  </symbol>
+  <symbol id="icon-scan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 8.5V5.8A1.8 1.8 0 0 1 5.8 4H8.5"/>
+    <path d="M15.5 4h2.7A1.8 1.8 0 0 1 20 5.8v2.7"/>
+    <path d="M20 15.5v2.7A1.8 1.8 0 0 1 18.2 20h-2.7"/>
+    <path d="M8.5 20H5.8A1.8 1.8 0 0 1 4 18.2v-2.7"/>
+    <circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/>
+  </symbol>
+  <symbol id="icon-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="10.8" cy="10.8" r="6.3"/>
+    <line x1="15.4" y1="15.4" x2="20.5" y2="20.5"/>
+  </symbol>
+  <symbol id="icon-card" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="3" y="6" width="18" height="13" rx="2.3"/>
+    <line x1="3" y1="10.3" x2="21" y2="10.3"/>
+    <circle cx="7" cy="15.3" r="0.9" fill="currentColor" stroke="none"/>
+  </symbol>
+  <symbol id="icon-bars" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+    <rect x="4.3" y="13" width="3.2" height="7" rx="1"/>
+    <rect x="10.4" y="8.5" width="3.2" height="11.5" rx="1"/>
+    <rect x="16.5" y="4.5" width="3.2" height="15.5" rx="1"/>
+  </symbol>
+  <symbol id="icon-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+    <circle cx="12" cy="12" r="8.3"/>
+    <circle cx="12" cy="12" r="4.2"/>
+    <circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/>
+  </symbol>
+  <symbol id="icon-compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+    <circle cx="12" cy="12" r="8.3"/>
+    <polygon points="12 5.5 14.3 12 12 18.5 9.7 12" fill="currentColor" stroke="none"/>
+  </symbol>
+  <symbol id="icon-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+    <line x1="4" y1="6.5" x2="20" y2="6.5"/>
+    <line x1="4" y1="12" x2="20" y2="12"/>
+    <line x1="4" y1="17.5" x2="20" y2="17.5"/>
+    <circle cx="15" cy="6.5" r="2.1" fill="currentColor" stroke="none"/>
+    <circle cx="8.5" cy="12" r="2.1" fill="currentColor" stroke="none"/>
+    <circle cx="13.5" cy="17.5" r="2.1" fill="currentColor" stroke="none"/>
+  </symbol>
+  <symbol id="icon-monitor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="3" y="4.5" width="18" height="12" rx="2"/>
+    <line x1="8" y1="20" x2="16" y2="20"/>
+    <line x1="12" y1="16.5" x2="12" y2="20"/>
+  </symbol>
+  <symbol id="icon-sparkle" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+    <path d="M12 2.5c.6 3.6 1.7 5.9 3.4 7.6 1.7 1.7 4 2.8 7.6 3.4-3.6.6-5.9 1.7-7.6 3.4-1.7 1.7-2.8 4-3.4 7.6-.6-3.6-1.7-5.9-3.4-7.6-1.7-1.7-4-2.8-7.6-3.4 3.6-.6 5.9-1.7 7.6-3.4 1.7-1.7 2.8-4 3.4-7.6z"/>
+  </symbol>
+  <symbol id="icon-paw" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+    <ellipse cx="12" cy="16.3" rx="4.6" ry="3.6"/>
+    <circle cx="6.6" cy="9.6" r="1.9"/>
+    <circle cx="10.6" cy="6.3" r="2"/>
+    <circle cx="14.6" cy="6.3" r="2"/>
+    <circle cx="18" cy="9.6" r="1.9"/>
+  </symbol>
+  <symbol id="icon-bookmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+    <path d="M6.5 3.5h11a1 1 0 0 1 1 1V20l-6.5-4.2L5.5 20V4.5a1 1 0 0 1 1-1z"/>
+  </symbol>
+  <symbol id="icon-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="3.5" y="5" width="17" height="15.5" rx="2"/>
+    <line x1="3.5" y1="10" x2="20.5" y2="10"/>
+    <line x1="8" y1="3" x2="8" y2="7"/>
+    <line x1="16" y1="3" x2="16" y2="7"/>
+  </symbol>
+  <symbol id="icon-car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4.5 16l1.3-4.6A2 2 0 0 1 7.7 10h8.6a2 2 0 0 1 1.9 1.4L20 16"/>
+    <rect x="3" y="16" width="18" height="3.4" rx="1.5"/>
+    <circle cx="7.5" cy="19.6" r="1.7" fill="currentColor" stroke="none"/>
+    <circle cx="16.5" cy="19.6" r="1.7" fill="currentColor" stroke="none"/>
+  </symbol>
+  <symbol id="icon-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+    <path d="M4 6.3A2.3 2.3 0 0 1 6.3 4h11.4A2.3 2.3 0 0 1 20 6.3v7.4a2.3 2.3 0 0 1-2.3 2.3H10l-4.5 3.6v-3.6H6.3A2.3 2.3 0 0 1 4 13.7V6.3z"/>
+    <circle cx="9" cy="10" r="0.9" fill="currentColor" stroke="none"/>
+    <circle cx="12" cy="10" r="0.9" fill="currentColor" stroke="none"/>
+    <circle cx="15" cy="10" r="0.9" fill="currentColor" stroke="none"/>
+  </symbol>
+</svg>
 
-      <div class="header-actions">
-        <a class="header-store-btn" href="#download">Baixar app</a>
-        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileMenu">
-          <span></span><span></span><span></span>
-        </button>
-      </div>
-    </div>
+<!-- Hidden form for Netlify form detection -->
+<form name="lista-de-espera" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input type="email" name="email">
+  <input type="text" name="bot-field">
+</form>
 
-    <nav class="mobile-nav" id="mobileMenu" aria-label="Menu mobile">
-      <a href="#beneficios">Benefícios</a>
-      <a href="#clientes">Clientes</a>
-      <a href="#profissionais">Profissionais</a>
+<header class="site-header">
+  <div class="container">
+    <a href="#topo" class="brand">
+      <img src="assets/logo-trampo-ja.png" alt="Trampo Já">
+      Trampo Já
+    </a>
+    <nav class="main-nav">
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#prestadores">Prestadores</a>
       <a href="#seguranca">Segurança</a>
-      <a href="#faq">FAQ</a>
-      <a href="#download" class="mobile-store-btn">Baixar app</a>
+      <a href="#categorias">Categorias</a>
+      <a href="#faq">Dúvidas</a>
     </nav>
-  </header>
+    <div class="header-cta">
+      <a href="#lista-de-espera" class="btn btn-accent btn-sm">Entrar na lista de espera</a>
+    </div>
+    <button class="nav-toggle" aria-label="Abrir menu" id="navToggle">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <nav class="mobile-nav" id="mobileNav">
+    <a href="#como-funciona">Como funciona</a>
+    <a href="#prestadores">Para prestadores</a>
+    <a href="#seguranca">Segurança</a>
+    <a href="#categorias">Categorias</a>
+    <a href="#faq">Dúvidas</a>
+    <a href="#lista-de-espera" class="btn btn-accent btn-block">Entrar na lista de espera</a>
+  </nav>
+</header>
 
-  <main id="top">
-    <section class="hero-section reveal reveal-visible">
-      <div class="hero-bg-shape"></div>
-      <div class="hero-grid-line hero-grid-line-a"></div>
-      <div class="hero-grid-line hero-grid-line-b"></div>
+<main id="topo">
 
-      <div class="container hero-layout">
-        <div class="hero-copy">
-          <span class="eyebrow">Lançamento em breve</span>
-          <h1>Contrate profissionais com <span>velocidade e confiança</span></h1>
-          <p>
-            A Trampo Já conecta você a profissionais verificados perto da sua região,
-            com acompanhamento em tempo real e pagamento protegido do início ao fim.
-          </p>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-copy">
+        <span class="eyebrow">Em breve no Brasil todo</span>
+        <h1>Encontre quem resolve.<br>Perto de você, verificado de verdade.</h1>
+        <p class="lead">O Trampo Já conecta você a prestadores de serviço verificados por biometria, com acompanhamento em tempo real e pagamento liberado só quando o serviço termina.</p>
+        <div class="hero-actions">
+          <a href="#lista-de-espera" class="btn btn-primary">Entrar na lista de espera</a>
+          <a href="#prestadores" class="btn btn-ghost">Sou prestador de serviço</a>
+        </div>
+        <div class="hero-trust">
+          <span class="item"><span class="dot"></span> Verificação por biometria</span>
+          <span class="item"><span class="dot"></span> Pagamento protegido</span>
+          <span class="item"><span class="dot"></span> Preço justo por região</span>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="hero-logo-panel">
+          <img src="assets/logo-trampo-ja.png" alt="Trampo Já">
+        </div>
+        <div class="hero-card c-verificado"><span class="ic"><svg class="icon"><use href="#icon-shield-check"></use></svg></span> Prestador verificado</div>
+        <div class="hero-card c-pagamento"><span class="ic"><svg class="icon"><use href="#icon-lock"></use></svg></span> Pagamento protegido</div>
+        <div class="hero-card c-avaliacao"><span class="ic"><svg class="icon"><use href="#icon-star"></use></svg></span> 4.9 de avaliação</div>
+      </div>
+    </div>
+  </section>
 
-          <div class="hero-actions" id="download">
-            <a class="store-button" href="#" aria-label="Baixar na Google Play">
-              <span class="store-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none">
-                  <path d="M4 3.5v17l9.5-8.5L4 3.5Z" fill="currentColor" opacity=".18"></path>
-                  <path d="M13.5 12 18 7.9l2.2 1.25c1.05.6 1.05 2.1 0 2.7L18 13.1 13.5 12Z" fill="currentColor"></path>
-                  <path d="M4 3.5 15.8 10 13.5 12 4 3.5Z" fill="currentColor"></path>
-                  <path d="M4 20.5 13.5 12l2.3 2L4 20.5Z" fill="currentColor" opacity=".72"></path>
-                </svg>
-              </span>
-              <span class="store-text">
-                <small>Disponível em breve</small>
-                <strong>Google Play</strong>
-              </span>
-            </a>
-          </div>
+  <!-- PILARES -->
+  <section class="section" id="pilares">
+    <div class="container">
+      <div class="pillars-grid">
+        <div class="pillar-card" data-reveal>
+          <div class="ic"><svg class="icon"><use href="#icon-shield-check"></use></svg></div>
+          <h3>Verificação por biometria</h3>
+          <p>Todo prestador passa por verificação de identidade com biometria antes de atender no app.</p>
+        </div>
+        <div class="pillar-card" data-reveal>
+          <div class="ic"><svg class="icon"><use href="#icon-pin"></use></svg></div>
+          <h3>Acompanhamento em tempo real</h3>
+          <p>Veja o prestador se deslocando até você, do jeito que você já está acostumado em outros apps.</p>
+        </div>
+        <div class="pillar-card" data-reveal>
+          <div class="ic"><svg class="icon"><use href="#icon-lock"></use></svg></div>
+          <h3>Pagamento protegido</h3>
+          <p>O valor só é liberado ao prestador depois que o serviço é concluído — proteção pros dois lados.</p>
+        </div>
+        <div class="pillar-card" data-reveal>
+          <div class="ic"><svg class="icon"><use href="#icon-tag"></use></svg></div>
+          <h3>Preço justo por região</h3>
+          <p>Preço sugerido calculado com base no custo de vida real de cada cidade, não uma média nacional genérica.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-          <ul class="hero-points">
-            <li>
-              <strong>100%</strong>
-              <span>profissionais verificados</span>
-            </li>
-            <li>
-              <strong>Tempo real</strong>
-              <span>acompanhe chegada e status do serviço</span>
-            </li>
-            <li>
-              <strong>Pagamento seguro</strong>
-              <span>liberação apenas após a conclusão</span>
-            </li>
+  <!-- COMO FUNCIONA -->
+  <section class="section how-section" id="como-funciona">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow">Como funciona</span>
+        <h2>Simples de pedir. Simples de atender.</h2>
+        <p>O mesmo app, dois lados: quem precisa de um serviço e quem presta.</p>
+      </div>
+
+      <div style="text-align:center">
+        <div class="how-tabs">
+          <button class="how-tab active" data-tab="cliente">Sou cliente</button>
+          <button class="how-tab" data-tab="prestador">Sou prestador</button>
+        </div>
+      </div>
+
+      <div class="how-panel active" data-panel="cliente">
+        <div class="step-card" data-reveal>
+          <span class="step-num">01</span>
+          <h3>Descreva o que precisa</h3>
+          <p>Escolha entre dezenas de categorias, do encanador ao personal trainer. Se o seu caso for diferente, dá pra negociar o valor direto no chat.</p>
+        </div>
+        <div class="step-card" data-reveal>
+          <span class="step-num">02</span>
+          <h3>Compare quem está perto</h3>
+          <p>O app mostra prestadores verificados considerando a distância real até você, não só a cidade no cadastro.</p>
+        </div>
+        <div class="step-card" data-reveal>
+          <span class="step-num">03</span>
+          <h3>Acompanhe e pague com segurança</h3>
+          <p>Siga o prestador em tempo real e só libere o pagamento quando o serviço estiver concluído.</p>
+        </div>
+      </div>
+
+      <div class="how-panel" data-panel="prestador">
+        <div class="step-card" data-reveal>
+          <span class="step-num">01</span>
+          <h3>Cadastre-se e verifique sua identidade</h3>
+          <p>Verificação por biometria pra dar confiança de verdade pra quem vai te contratar.</p>
+        </div>
+        <div class="step-card" data-reveal>
+          <span class="step-num">02</span>
+          <h3>Escolha o que você atende</h3>
+          <p>Selecione entre as categorias do seu grupo de atuação, com preço sugerido já ajustado pra sua região.</p>
+        </div>
+        <div class="step-card" data-reveal>
+          <span class="step-num">03</span>
+          <h3>Receba chamados da sua região</h3>
+          <p>Atenda quem está perto de você e negocie direto no chat quando o serviço fugir do padrão.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AUDIENCE SPLIT -->
+  <section class="section" id="prestadores">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow">Para os dois lados</span>
+        <h2>Feito pra quem precisa e pra quem presta</h2>
+      </div>
+      <div class="audience-grid">
+        <div class="audience-card cliente" data-reveal>
+          <span class="eyebrow2">Para clientes</span>
+          <h3>Resolva o que precisa sem depender de indicação</h3>
+          <ul class="audience-list">
+            <li>Prestadores verificados por biometria, perto de onde você está</li>
+            <li>Acompanhamento em tempo real, do pedido até a conclusão</li>
+            <li>Pagamento só é liberado depois que o serviço termina</li>
+            <li>Preço sugerido ajustado ao custo de vida da sua cidade</li>
           </ul>
+          <a href="#lista-de-espera" class="btn btn-on-dark">Entrar na lista de espera</a>
         </div>
-
-        <div class="hero-visual">
-          <div class="hero-card hero-card-main">
-            <img src="images/logo-trampo-ja.png" alt="Profissional em serviço" />
-          </div>
-
-          <div class="hero-floating-card">
-            <span class="floating-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <path d="M6 12.5 10 16l8-9"></path>
-              </svg>
-            </span>
-            <div>
-              <strong>Verificado</strong>
-              <p>Validação de identidade e antecedentes.</p>
-            </div>
-          </div>
+        <div class="audience-card prestador" data-reveal>
+          <span class="eyebrow2">Para prestadores</span>
+          <h3>Mais chamados perto de você, sem depender só do boca a boca</h3>
+          <ul class="audience-list">
+            <li>Receba chamados de quem está dentro do seu raio de atendimento</li>
+            <li>Negocie o valor direto no chat quando o serviço não for padrão</li>
+            <li>Preço sugerido justo, calculado pra sua cidade, não uma média nacional</li>
+            <li>Perfil verificado passa mais confiança e fecha mais serviços</li>
+          </ul>
+          <a href="#lista-de-espera" class="btn btn-primary">Quero ser prestador</a>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="feature-band reveal" id="beneficios">
-      <div class="container feature-band-grid">
-        <article class="feature-band-card dark">
-          <span class="icon-box yellow">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <path d="M13 3 6 14h5l-1 7 8-12h-5l0-6Z"></path>
-            </svg>
-          </span>
-          <h3>Instantâneo</h3>
-          <p>Encontre ajuda qualificada em poucos segundos, sem ficar trocando mensagens por horas.</p>
-        </article>
-
-        <article class="feature-band-card dark">
-          <span class="icon-box light">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <path d="M12 3 5 6v5c0 4.5 2.9 8.4 7 9.7 4.1-1.3 7-5.2 7-9.7V6l-7-3Z"></path>
-              <path d="m9.2 11.8 1.9 1.9 3.9-4.2"></path>
-            </svg>
-          </span>
-          <h3>100% verificado</h3>
-          <p>Todos os profissionais passam por análise de identidade antes de entrar na plataforma.</p>
-        </article>
-
-        <article class="feature-band-card dark">
-          <span class="icon-box yellow">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <path d="M12 21c4-4 6-7.2 6-10a6 6 0 1 0-12 0c0 2.8 2 6 6 10Z"></path>
-              <circle cx="12" cy="11" r="2.5"></circle>
-            </svg>
-          </span>
-          <h3>Localização real</h3>
-          <p>Veja onde o profissional está e o tempo estimado de chegada com muito mais clareza.</p>
-        </article>
-
-        <article class="feature-band-card dark">
-          <span class="icon-box light">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="12" y1="1" x2="12" y2="23"></line>
-              <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
-            </svg>
-          </span>
-          <h3>Pagamento justo</h3>
-          <p>Pagamento protegido e transparente, liberado apenas quando o serviço realmente termina.</p>
-        </article>
+  <!-- CATEGORIAS -->
+  <section class="section" id="categorias" style="background:var(--white)">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow">O que você encontra</span>
+        <h2>Quase 50 profissões, organizadas em 7 grupos</h2>
+        <p>De um reparo urgente em casa a um evento inteiro organizado — e se não estiver na lista, dá pra negociar.</p>
       </div>
-    </section>
+      <div class="cat-grid">
+        <div class="cat-chip" data-reveal><span class="ic"><svg class="icon"><use href="#icon-sliders"></use></svg></span><div><strong>Manutenção e Reparos</strong><span class="sub">Elétrica, hidráulica, montagem, pintura e reforma</span></div></div>
+        <div class="cat-chip" data-reveal><span class="ic"><svg class="icon"><use href="#icon-monitor"></use></svg></span><div><strong>Digital</strong><span class="sub">Suporte técnico, design, tráfego pago</span></div></div>
+        <div class="cat-chip" data-reveal><span class="ic"><svg class="icon"><use href="#icon-sparkle"></use></svg></span><div><strong>Beleza e Bem-Estar</strong><span class="sub">Cabelo, estética, massoterapia, cuidados</span></div></div>
+        <div class="cat-chip" data-reveal><span class="ic"><svg class="icon"><use href="#icon-paw"></use></svg></span><div><strong>Pets</strong><span class="sub">Banho e tosa com coleta e entrega</span></div></div>
+        <div class="cat-chip" data-reveal><span class="ic"><svg class="icon"><use href="#icon-bookmark"></use></svg></span><div><strong>Educação e Consultoria</strong><span class="sub">Aulas particulares, coaching, consultorias</span></div></div>
+        <div class="cat-chip" data-reveal><span class="ic"><svg class="icon"><use href="#icon-calendar"></use></svg></span><div><strong>Eventos e Gastronomia</strong><span class="sub">Buffet, fotografia, decoração</span></div></div>
+        <div class="cat-chip" data-reveal><span class="ic"><svg class="icon"><use href="#icon-car"></use></svg></span><div><strong>Automotivo</strong><span class="sub">Estética, socorro mecânico, fretes</span></div></div>
+        <div class="cat-chip cat-chip-alt" data-reveal><span class="ic"><svg class="icon"><use href="#icon-chat"></use></svg></span><div><strong>Não achou o que precisa?</strong><span class="sub">Negocie no chat, sem preço engessado</span></div></div>
+      </div>
+    </div>
+  </section>
 
-    <section class="cards-section reveal" id="clientes">
-      <div class="container">
-        <div class="section-heading">
-          <span class="eyebrow eyebrow-light">Para clientes</span>
-          <h2>Contrate com previsibilidade, não com improviso.</h2>
-          <p>Uma experiência mais segura, clara e profissional do começo ao fim.</p>
+  <!-- SEGURANÇA -->
+  <section class="section security-section" id="seguranca">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow">Segurança em primeiro lugar</span>
+        <h2>Confiança não é slogan, é processo</h2>
+        <p>Três camadas pensadas pra proteger cliente e prestador em cada etapa.</p>
+      </div>
+      <div class="security-grid">
+        <div class="security-card" data-reveal>
+          <div class="ic"><svg class="icon"><use href="#icon-scan"></use></svg></div>
+          <h3>Verificação de identidade</h3>
+          <p>Prestadores passam por verificação com biometria e consentimento explícito antes de atender no app.</p>
         </div>
-
-        <div class="benefit-grid three-cols">
-          <article class="benefit-card notch-card">
-            <span class="icon-box light">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <path d="M12 21c4-4 6-7.2 6-10a6 6 0 1 0-12 0c0 2.8 2 6 6 10Z"></path>
-                <circle cx="12" cy="11" r="2.5"></circle>
-              </svg>
-            </span>
-            <h3>Tempo real</h3>
-            <p>Visualize localização, disponibilidade e tempo estimado de chegada com menos atrito.</p>
-          </article>
-
-          <article class="benefit-card notch-card accent-card">
-            <span class="icon-box black">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <path d="M12 3 5 6v5c0 4.5 2.9 8.4 7 9.7 4.1-1.3 7-5.2 7-9.7V6l-7-3Z"></path>
-                <path d="m9.2 11.8 1.9 1.9 3.9-4.2"></path>
-              </svg>
-            </span>
-            <h3>BigDataCorp</h3>
-            <p>Verificação completa de antecedentes e validação de identidade para todos os prestadores.</p>
-          </article>
-
-          <article class="benefit-card notch-card">
-            <span class="icon-box light">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <rect x="3" y="6" width="18" height="12" rx="2"></rect>
-                <path d="M3 10h18"></path>
-              </svg>
-            </span>
-            <h3>Pagamento seguro</h3>
-            <p>Sistema integrado e protegido, com confirmação apenas após a conclusão do serviço.</p>
-          </article>
+        <div class="security-card" data-reveal>
+          <div class="ic"><svg class="icon"><use href="#icon-search"></use></svg></div>
+          <h3>Auditoria de segurança</h3>
+          <p>A plataforma passa por processos de auditoria de segurança para proteger os dados de quem usa o app.</p>
+        </div>
+        <div class="security-card" data-reveal>
+          <div class="ic"><svg class="icon"><use href="#icon-card"></use></svg></div>
+          <h3>Pagamento protegido</h3>
+          <p>O valor combinado fica protegido e só é repassado ao prestador após a conclusão do serviço.</p>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="cards-section subtle reveal" id="profissionais">
-      <div class="container">
-        <div class="section-heading">
-          <span class="eyebrow">Para profissionais</span>
-          <h2>Mais visibilidade, mais organização e mais controle.</h2>
-          <p>Receba oportunidades alinhadas com a sua região, disponibilidade e especialidade.</p>
+  <!-- COBERTURA / PREÇO REGIONAL -->
+  <section class="section coverage-section">
+    <div class="container">
+      <div class="coverage-visual" data-reveal>
+        <div class="coverage-stat">
+          <span class="num">27</span>
+          <span class="lbl">estados cobertos, capital a capital</span>
         </div>
-
-        <div class="benefit-grid three-cols">
-          <article class="benefit-card notch-card">
-            <span class="icon-box light">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <rect x="4" y="5" width="16" height="16" rx="2"></rect>
-                <path d="M8 3v4M16 3v4M8 11h8M8 15h5"></path>
-              </svg>
-            </span>
-            <h3>Gestão da agenda</h3>
-            <p>Escolha quando trabalhar, aceite apenas serviços que fazem sentido e organize sua rotina.</p>
-          </article>
-
-          <article class="benefit-card notch-card">
-            <span class="icon-box light">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <circle cx="12" cy="12" r="9"></circle>
-                <path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path>
-              </svg>
-            </span>
-            <h3>Mais alcance</h3>
-            <p>Seja encontrado por novos clientes na sua área de atuação, sem depender só de indicação.</p>
-          </article>
-
-          <article class="benefit-card notch-card">
-            <span class="icon-box light">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="6" width="18" height="12" rx="3"></rect>
-                <path d="M3 10h18"></path>
-                <path d="M7.5 15h3"></path>
-              </svg>
-            </span>
-            <h3>Taxas simples</h3>
-            <p>Modelo transparente, sem mensalidades confusas e sem custos escondidos no processo.</p>
-          </article>
+        <div class="coverage-stat">
+          <span class="num">+5.500</span>
+          <span class="lbl">municípios brasileiros no radar de expansão</span>
+        </div>
+        <div class="coverage-stat">
+          <span class="num">100%</span>
+          <span class="lbl">do preço sugerido ajustado à cidade de quem pede o serviço</span>
         </div>
       </div>
-    </section>
+      <div class="coverage-copy" data-reveal>
+        <span class="eyebrow">Feito pro Brasil, cidade por cidade</span>
+        <h2>Um eletricista em São Paulo não custa o mesmo que em Aracaju. O app já sabe disso.</h2>
+        <p class="muted">O preço sugerido de cada serviço leva em conta o custo de vida real da cidade — não uma tabela nacional única que deixa o prestador mal pago numa cidade cara ou o cliente espantado numa cidade barata.</p>
+        <ul>
+          <li><span class="ic"><svg class="icon"><use href="#icon-bars"></use></svg></span><div><strong>Baseado em dado público real</strong><span>Custo de vida por capital e porte populacional de cada município.</span></div></li>
+          <li><span class="ic"><svg class="icon"><use href="#icon-target"></use></svg></span><div><strong>Matching por localização de verdade</strong><span>Distância real até você, dentro do raio de atendimento do prestador.</span></div></li>
+          <li><span class="ic"><svg class="icon"><use href="#icon-compass"></use></svg></span><div><strong>Pensado pra escalar pro país todo</strong><span>Não é um app de bairro — a arquitetura já nasceu pra cobrir o Brasil inteiro.</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
-    <section class="security-section reveal" id="seguranca">
-      <div class="security-shape"></div>
-      <div class="container security-layout">
-        <div class="security-media">
-          <div class="security-image-wrap">
-            <img src="images/trabalhos-fundo.png" alt="Profissional verificado" />
-          </div>
-
-          <div class="security-badge">
-            <span class="icon-box black large">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
-                <path d="M6 12.5 10 16l8-9"></path>
-              </svg>
-            </span>
-            <div>
-              <strong>100%</strong>
-              <p>verificado</p>
-            </div>
-          </div>
+  <!-- FAQ -->
+  <section class="section" id="faq" style="background:var(--white)">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow">Dúvidas frequentes</span>
+        <h2>Tudo que você quer saber antes de baixar</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item open">
+          <button class="faq-q">O app já está disponível pra baixar?<span class="plus">+</span></button>
+          <div class="faq-a"><p>Ainda não — estamos na reta final antes do lançamento. Entre na lista de espera e te avisamos assim que o Trampo Já abrir pra download.</p></div>
         </div>
-
-        <div class="security-copy">
-          <span class="eyebrow eyebrow-security">Segurança máxima</span>
-          <h2>Verificação robusta sem perder leveza visual.</h2>
-          <p>
-            A plataforma cruza validação de identidade, antecedentes e reputação para
-            reduzir risco e aumentar a confiança entre cliente e profissional.
-          </p>
-
-          <div class="security-list">
-            <article class="security-item highlighted">
-              <span class="icon-box yellow">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                  <rect x="6" y="4" width="12" height="16" rx="2"></rect>
-                  <path d="M9 8h6M9 12h6M9 16h4"></path>
-                </svg>
-              </span>
-              <div>
-                <h3>Validação de identidade</h3>
-                <p>Confirmação com documentos oficiais e dados consistentes antes da aprovação.</p>
-              </div>
-            </article>
-
-            <article class="security-item">
-              <span class="icon-box light">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                  <path d="M8 7h8M8 12h8M8 17h5"></path>
-                  <rect x="4" y="3" width="16" height="18" rx="2"></rect>
-                </svg>
-              </span>
-              <div>
-                <h3>Antecedentes</h3>
-                <p>Análise complementar de histórico e critérios de elegibilidade para entrada na plataforma.</p>
-              </div>
-            </article>
-
-            <article class="security-item highlighted">
-              <span class="icon-box yellow">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                  <path d="m12 17 5.2 3-1.4-5.9L20 10l-6-.5L12 4 10 9.5 4 10l4.2 4.1L6.8 20 12 17Z"></path>
-                </svg>
-              </span>
-              <div>
-                <h3>Avaliações reais</h3>
-                <p>Feedback transparente para dar mais previsibilidade antes, durante e depois do serviço.</p>
-              </div>
-            </article>
-          </div>
+        <div class="faq-item">
+          <button class="faq-q">Como funciona a verificação dos prestadores?<span class="plus">+</span></button>
+          <div class="faq-a"><p>Todo prestador passa por um processo de verificação de identidade com biometria e consentimento explícito antes de poder atender chamados no app.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Como funciona o pagamento?<span class="plus">+</span></button>
+          <div class="faq-a"><p>O valor combinado entre cliente e prestador fica protegido dentro do app e só é liberado ao prestador depois que o serviço é marcado como concluído.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">O preço muda de acordo com a minha cidade?<span class="plus">+</span></button>
+          <div class="faq-a"><p>Sim. O preço sugerido é calculado com base no custo de vida real da sua região, pra ser justo tanto pra quem contrata quanto pra quem presta o serviço.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">E se o serviço que eu preciso não estiver na lista de categorias?<span class="plus">+</span></button>
+          <div class="faq-a"><p>Você pode escolher a opção "Outros" e negociar o valor diretamente no chat com o prestador, sem depender de um preço engessado.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Quero ser prestador de serviço, como me cadastro?<span class="plus">+</span></button>
+          <div class="faq-a"><p>Entre na lista de espera marcando que você é prestador — assim que o cadastro abrir na sua região, você é um dos primeiros a saber.</p></div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="faq-section reveal" id="faq">
-      <div class="container faq-layout">
-        <div class="section-heading faq-heading">
-          <span class="eyebrow eyebrow-light">Dúvidas frequentes</span>
-          <h2>Perguntas que normalmente aparecem antes do lançamento.</h2>
-        </div>
-
-        <div class="faq-list">
-          <article class="faq-item active">
-            <button class="faq-question" type="button">
-              <span>Como funciona a contratação?</span>
-              <span class="faq-plus"></span>
-            </button>
-            <div class="faq-answer">
-              <p>O cliente escolhe o serviço, visualiza profissionais compatíveis, acompanha a chegada e libera o pagamento ao final.</p>
-            </div>
-          </article>
-
-          <article class="faq-item">
-            <button class="faq-question" type="button">
-              <span>O profissional recebe na hora?</span>
-              <span class="faq-plus"></span>
-            </button>
-            <div class="faq-answer">
-              <p>A plataforma utiliza um sistema muito inteligente que evita fraudes, facilitando o pagamento em até 48h para trabalhadores, protegendo-os de qualquer tentativa de goltpe.</p>
-            </div>
-          </article>
-
-          <article class="faq-item">
-            <button class="faq-question" type="button">
-              <span>Como posso me cadastrar?</span>
-              <span class="faq-plus"></span>
-            </button>
-            <div class="faq-answer">
-              <p>Dentro do próprio app do Trampo Já, você pode se cadastrar como cliente para buscar todos os tipos de serviço em sua região ou também como um prestador de serviços credenciado para aumentar seu fluxo de chamados diários.</p>
-            </div>
-          </article>
-        </div>
+  <!-- CTA FINAL / LISTA DE ESPERA -->
+  <section class="section" id="lista-de-espera">
+    <div class="container">
+      <div class="cta-final" data-reveal>
+        <h2>Seja um dos primeiros a usar o Trampo Já</h2>
+        <p>Deixe seu e-mail e avisamos assim que o app abrir — sem spam, só a hora certa de baixar.</p>
+        <form class="waitlist-form" name="lista-de-espera" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="waitlistForm">
+          <input type="hidden" name="form-name" value="lista-de-espera">
+          <p hidden><label>Não preencha: <input name="bot-field"></label></p>
+          <input type="email" name="email" placeholder="seu@email.com" required aria-label="Seu e-mail">
+          <button type="submit" class="btn btn-primary">Quero ser avisado</button>
+        </form>
+        <p class="form-success" id="formSuccess">Prontinho! Você está na lista — te avisamos assim que o app abrir.</p>
+        <p class="form-note">Usamos seu e-mail só pra avisar sobre o lançamento. Nada de spam.</p>
       </div>
-    </section>
-  </main>
+    </div>
+  </section>
 
-  <footer class="site-footer">
-    <div class="container footer-top">
-      <div class="footer-brand-block">
-        <a href="#top" class="brand footer-brand" aria-label="Trampo Já">
-          <img src="images/logo-trampo-ja.png" class="brand-logo" alt="Logo Trampo Já">
-          <span class="brand-name">Trampo Já</span>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#topo" class="brand">
+          <img src="assets/logo-trampo-ja.png" alt="Trampo Já" style="height:30px">
+          Trampo Já
         </a>
-        <p>
-          Plataforma para conectar clientes a profissionais verificados com mais agilidade,
-          previsibilidade e segurança em toda a jornada.
-        </p>
+        <p>Conectando quem precisa de um serviço a quem sabe fazer, com verificação, acompanhamento em tempo real e pagamento protegido.</p>
       </div>
-
-      <div class="footer-grid">
-        <div class="footer-column">
-          <h3>Navegação</h3>
-          <div class="footer-links">
-            <a href="#beneficios">Benefícios</a>
-            <a href="#clientes">Clientes</a>
-            <a href="#profissionais">Profissionais</a>
-            <a href="#seguranca">Segurança</a>
-            <a href="#faq">FAQ</a>
-          </div>
-        </div>
-
-        <div class="footer-column">
-          <h3>Institucional</h3>
-          <div class="footer-links">
-            <a href="#">Sobre a empresa</a>
-            <a href="#">Contato</a>
-            <a href="#">Central de ajuda</a>
-          </div>
-        </div>
-
-        <div class="footer-column">
-          <h3>Legal</h3>
-          <div class="footer-links">
-            <a href="#">Termos de uso</a>
-            <a href="#">Política de privacidade</a>
-            <a href="#">Política de cookies</a>
-            <a href="#">Diretrizes da plataforma</a>
-          </div>
-        </div>
+      <div class="footer-col">
+        <h4>Produto</h4>
+        <ul>
+          <li><a href="#como-funciona">Como funciona</a></li>
+          <li><a href="#categorias">Categorias</a></li>
+          <li><a href="#seguranca">Segurança</a></li>
+          <li><a href="#faq">Dúvidas frequentes</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Prestadores</h4>
+        <ul>
+          <li><a href="#prestadores">Por que atender no Trampo Já</a></li>
+          <li><a href="#lista-de-espera">Quero ser prestador</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="legal/termos-de-uso.pdf" target="_blank" rel="noopener">Termos de Uso</a></li>
+          <li><a href="legal/politica-de-privacidade.pdf" target="_blank" rel="noopener">Política de Privacidade</a></li>
+          <li><a href="mailto:contato@trampoja.app.br">contato@trampoja.app.br</a></li>
+        </ul>
       </div>
     </div>
-
-    <div class="container footer-bottom">
-      <div class="footer-meta">
-        <p><a href="mailto:contato@trampoja.com.br">contato@trampoja.com.br</a></p>
-      </div>
-
-      <div class="footer-legal">
-        <a href="#">Termos de uso</a>
-        <a href="#">Privacidade</a>
-        <a href="#">Cookies</a>
-      </div>
-
-      <p class="footer-copy">© 2026 Trampo Já. Todos os direitos reservados.</p>
+    <div class="footer-bottom">
+      <span>© 2026 Trampo Já. Todos os direitos reservados.</span>
+      <span>trampoja.app.br</span>
     </div>
-  </footer>
+  </div>
+</footer>
 
-  <script src="script.js"></script>
+<script src="js/main.js"></script>
 </body>
 </html>
