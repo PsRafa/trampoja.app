@@ -79,19 +79,18 @@
     quebrar(titulo);
 
     // A virgula depois do <em> vira uma "palavra" sozinha e pode cair na
-    // linha de baixo — foi o que aconteceu com "resolve" / ", perto de".
-    // Pontuacao solta volta pra palavra anterior.
-    todos(".palavra", titulo).forEach(function (cx) {
-      var txt = cx.textContent;
-      if (!/^[,.;:!?)\]]+$/.test(txt)) return;
-      var antes = cx.previousElementSibling;
-      while (antes && !antes.classList.contains("palavra")) antes = antes.previousElementSibling;
-      if (!antes) return;
-      antes.firstChild.textContent += txt;
+    // linha de baixo — no ar apareceu "resolve" numa linha e ", perto de"
+    // na seguinte. A palavra anterior nao e o irmao anterior (o <em> esta
+    // no meio): e a .palavra anterior na ORDEM DO DOCUMENTO.
+    var emOrdem = todos(".palavra", titulo);
+    for (var k = emOrdem.length - 1; k > 0; k--) {
+      var cx = emOrdem[k];
+      if (!/^[,.;:!?)\]]+$/.test(cx.textContent)) continue;
+      emOrdem[k - 1].firstChild.textContent += cx.textContent;
       var vazio = cx.previousSibling;
-      if (vazio && vazio.nodeType === 3 && /^\s*$/.test(vazio.textContent)) vazio.remove();
-      cx.remove();
-    });
+      if (vazio && vazio.nodeType === 3 && /^\s*$/.test(vazio.textContent)) vazio.parentNode.removeChild(vazio);
+      cx.parentNode.removeChild(cx);
+    }
   })();
 
   /* ───────────────────── texto que acende na rolagem ───────────────────── */
