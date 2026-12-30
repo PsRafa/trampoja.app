@@ -2,3 +2,10 @@
 /termos-de-uso /legal/termos-de-uso.pdf              301
 /privacidade   /legal/politica-de-privacidade.pdf    301
 /politica-de-privacidade /legal/politica-de-privacidade.pdf 301
+
+# Link que abre o app (App Links). Com o app instalado o Android pega o
+# endereco antes do navegador e isto nunca roda. Sem o app, em vez de 404
+# a pessoa ve uma pagina explicando. 200 e nao 301: o endereco tem que
+# continuar sendo /abrir/... pra o Android reconhece-lo depois de instalar.
+/abrir      /abrir.html   200
+/abrir/*    /abrir.html   200
